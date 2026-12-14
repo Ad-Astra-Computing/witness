@@ -41,6 +41,23 @@ export function isValidCheckpointOrigin(origin: unknown): origin is string {
   );
 }
 
+/** The INK checkpoint origin grammar for a parsed body, as the reference
+ *  implementations apply it: no C0 or C1 control, DEL, '+', Unicode
+ *  whitespace or lone surrogate. Looser than the rule this witness applies
+ *  to the origin it publishes under (`isValidCheckpointOrigin`). */
+const PARSED_ORIGIN_FORBIDDEN = /[\u0000-\u001F\u007F-\u009F+]/;
+const PARSED_ORIGIN_WHITESPACE = /\p{White_Space}/u;
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+
+function isWellFormedParsedOrigin(origin: string): boolean {
+  return (
+    origin.length > 0 &&
+    !LONE_SURROGATE.test(origin) &&
+    !PARSED_ORIGIN_FORBIDDEN.test(origin) &&
+    !PARSED_ORIGIN_WHITESPACE.test(origin)
+  );
+}
+
 /** Parse a checkpoint body under the INK profile. Accepting an origin here says
  *  the syntax is well formed, never that a log may publish under it: for that,
  *  see `isValidCheckpointOrigin`. */
@@ -65,12 +82,12 @@ export function parseCheckpoint(body: string): CheckpointData | null {
   if (treeSizeLine.length > MAX_CHECKPOINT_LINE) return null;
   if (rootHash.length > MAX_CHECKPOINT_LINE) return null;
 
-  // Origin must be non-empty. That is the whole profile rule: it is the log
-  // identity and the domain separator the signature binds to.
-  if (origin.length === 0) return null;
+  // Origin must satisfy the INK checkpoint origin grammar.
+  if (!isWellFormedParsedOrigin(origin)) return null;
 
-  // Tree size must be a non-negative integer with no trailing junk
-  if (!/^\d+$/.test(treeSizeLine)) return null;
+  // Tree size must be a non-negative integer with no trailing junk and no
+  // leading zero, so one value has exactly one spelling.
+  if (!/^(0|[1-9]\d*)$/.test(treeSizeLine)) return null;
   const treeSize = parseInt(treeSizeLine, 10);
   if (isNaN(treeSize) || treeSize < 0 || treeSize > Number.MAX_SAFE_INTEGER) return null;
 
