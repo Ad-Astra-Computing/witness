@@ -1,9 +1,9 @@
 {
-  "source": "@adastracomputing/ink@0.19.0",
-  "integrity": "sha512-93QzbvS5ncOKUtvoT7W0n6HPQEpaY25kQVkgDztFsbj87IfPv/e51mCwwsz1O5tYlWB7Z0TKsljx3tgtRlOkRA==",
+  "source": "@adastracomputing/ink@0.22.0",
+  "integrity": "sha512-BvxQSoMsANWLfvP55ede50GFGM5roR5Hp3TVOD0yHhwDxFMtFDvJ9s5VU8xpsKuM/E/Elow2s1/Qr4m7uQcP0g==",
   "corpus": "ink.conformance.v1",
-  "vendoredAt": "2026-09-08",
-  "manifestSha256": "87934a91232ae57c12bfa3a0a3829408c176eaad93ab26abb2f5780e5495def6",
+  "vendoredAt": "2026-12-15",
+  "manifestSha256": "1c61d72d093e56e7db4376bd8df7a69711e3220ad12267d52bd2f4550d7f1787",
   "vectors": [
     {
       "id": "jcs-number",
@@ -17,8 +17,8 @@
     },
     {
       "id": "merkle-checkpoint",
-      "caseCount": 21,
-      "sha256": "b5c794415ded843ea9d135e176ebe30d8252dbf7b1ca55697d325e9cbb5e55ef"
+      "caseCount": 29,
+      "sha256": "c1d9fa5f8f3b29d0f8d3257d333780f95fc0d718da471dbbd4f05533ace8d489"
     },
     {
       "id": "merkle-inclusion",
@@ -42,8 +42,8 @@
     },
     {
       "id": "timestamp-validity",
-      "caseCount": 17,
-      "sha256": "164e52d9d7d71e12c07353f38192aa76ca77d2da2d2800fab1e0fb21ee1a9aec"
+      "caseCount": 25,
+      "sha256": "a124614b653347497e5c3a59219cfc46b953efc41794e76ed67683b40ceff7d7"
     }
   ]
 }
