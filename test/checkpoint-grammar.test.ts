@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseCheckpoint } from "../src/shared/checkpoint.js";
+import { parseCheckpoint, isValidCheckpointOrigin } from "../src/shared/checkpoint.js";
 
 // The INK checkpoint grammar the reference implementations apply to a parsed
 // body: no leading zero in the tree size, and an origin with no control
@@ -36,5 +36,24 @@ describe("witness parseCheckpoint: INK checkpoint grammar", () => {
 
   it("accepts a well-formed surrogate pair in the origin", () => {
     expect(parseCheckpoint(body("example.com/😀", "5"))).not.toBeNull();
+  });
+});
+
+describe("witness isValidCheckpointOrigin: the origin this witness publishes under", () => {
+  it("refuses a plus sign, which the INK parser rejects", () => {
+    expect(isValidCheckpointOrigin("example.com/log+staging")).toBe(false);
+  });
+
+  it("still accepts printable ASCII without a plus sign", () => {
+    expect(isValidCheckpointOrigin("example.com/log-staging_1")).toBe(true);
+  });
+
+  it("only allows origins the INK parser accepts", () => {
+    for (let c = 0x21; c <= 0x7e; c++) {
+      const origin = `example.com/${String.fromCharCode(c)}`;
+      if (isValidCheckpointOrigin(origin)) {
+        expect(parseCheckpoint(`${origin}\n1\n${"a".repeat(64)}\n`)).not.toBeNull();
+      }
+    }
   });
 });
