@@ -17,8 +17,17 @@
       "profile": "base",
       "spec": "specs/ink-agent-card.md",
       "summary": "Agent Card validation, the pinned INK endpoint URL grammar, and the opt-in discovery descriptor exposure bound.",
-      "caseCount": 53,
-      "sha256": "4a8828e4ffaca4ae3dcfe5b1f45415bcd7c175ce17e32a966ae32c59e79c2e57"
+      "caseCount": 55,
+      "sha256": "62a1fcaab5797ccef91840e999fb2a0eedc2cc475379000bebc7dc9c8fb15f39"
+    },
+    {
+      "id": "agent-card-evidence",
+      "vector": "vectors/agent-card-evidence.json",
+      "profile": "evidence",
+      "spec": "specs/ink-agent-card.md",
+      "summary": "The Agent Card evidence members: attestations (1 to 16 well-formed entries, shape-only, no clock) and evidencePolicy (bounded distinct claim-type sets, unknown members tolerated), plus card-proof coverage of both so mutating carried evidence breaks the signature.",
+      "caseCount": 19,
+      "sha256": "c8a886319fdb94d9805721b93013491b07acdba430f92adde76061310de219e1"
     },
     {
       "id": "agent-card-fetch",
@@ -26,8 +35,8 @@
       "profile": "base",
       "spec": "specs/ink-agent-card-discovery-fetch.md",
       "summary": "Agent Card discovery response contract (status, content type, size caps, identity binding, owner anti-substitution).",
-      "caseCount": 34,
-      "sha256": "689835be9ba72b648b19c10e413f875462202551743af0f672b5af3e7da8adf6"
+      "caseCount": 37,
+      "sha256": "118c949e3445239ef23d821b622272b1a51609aff89164362cbd727464a28f87"
     },
     {
       "id": "agent-card-signature",
@@ -35,8 +44,8 @@
       "profile": "base",
       "spec": "specs/ink-agent-card-signature.md",
       "summary": "Self-authenticating Agent Card proof: the cardSignature proof, rotation-chain rooting by principal kind, head binding, the unsigned-card ratchet, and the continuity and rollback rules.",
-      "caseCount": 50,
-      "sha256": "621971ee7012b98b2f3ae64f929b122a3bb79c3b83fa13c9876ae033563f79c2"
+      "caseCount": 65,
+      "sha256": "a8dd67e98e5bed9080a78fe758627121433e79ae2ae82818764747ebe151a37e"
     },
     {
       "id": "agent-card-signature-phase-c",
@@ -46,6 +55,15 @@
       "summary": "Staged Phase C receiver rule: with the explicit enforcePhaseC flag on, an unsigned card is rejected outright and a cold did:web verifier fails closed on an unreachable resolver; with the flag off the pre-Phase-C decision stands.",
       "caseCount": 10,
       "sha256": "78149b8dddc30cb6db0d79b09ff330e0d3ad149e98226c0debc8646cc943af03"
+    },
+    {
+      "id": "attestation",
+      "vector": "vectors/attestation.json",
+      "profile": "evidence",
+      "spec": "specs/ink-attestation.md",
+      "summary": "Signed issuer claim about a subject agent: schema bounds, claim-type and attestation-id grammar, the raw-body gate, the single vendor-neutral wire spelling, issuer-key signature, and the inclusive-start exclusive-end validity window. No audience, no replay, no judgment of issuer or claim.",
+      "caseCount": 36,
+      "sha256": "ba31515ccb6bb3228db458b918cfd85b4f45c7700c6780176e1cf889a9be2a24"
     },
     {
       "id": "audit-query-response",
@@ -71,8 +89,8 @@
       "profile": "authorization",
       "spec": "specs/ink-authorization-grant.md",
       "summary": "Scoped signed authorization grant: schema bounds, issuer-key signature, audience binding, presentation binding, validity window, replay, revocation, and the optional owner-verification requirement.",
-      "caseCount": 55,
-      "sha256": "458ba4c88776ca5eaf2d06fd2713b2fa83c4f203acea02d2d84b3235a7db08fe"
+      "caseCount": 57,
+      "sha256": "2aa3f0fe68d142c2f11f4c99d104b75513bd71602d8182d030e7336a0e57b330"
     },
     {
       "id": "authorization-header",
@@ -98,8 +116,26 @@
       "profile": "discovery",
       "spec": "specs/ink-discovery-query.md",
       "summary": "Authenticated discovery query envelope: schema bounds, requester-key signature, audience binding, freshness window and nonce replay.",
-      "caseCount": 33,
-      "sha256": "2181af8610c66c38738c6f4108ca67e5df8f6de2bf8b50159ff473602d5a7c8f"
+      "caseCount": 35,
+      "sha256": "3232972bbbc464b5a08b18a6e58345d96aa9ab269944cc793dee6ff08c41646e"
+    },
+    {
+      "id": "encryption-required",
+      "vector": "vectors/encryption-required.json",
+      "profile": "encryption",
+      "spec": "specs/ink-protocol.md",
+      "summary": "The §3.4 encryption-required gate: schedule_meeting, context_share and multi_party_sync refused in plaintext by exact string match, every other or non-string intent passed through, and a receiver's own widened set honored.",
+      "caseCount": 12,
+      "sha256": "9b862ba25ea742cd949132723de2e20bec560862f82a3231d74075c4cf56e267"
+    },
+    {
+      "id": "evidence-refusal",
+      "vector": "vectors/evidence-refusal.json",
+      "profile": "evidence",
+      "spec": "specs/ink-attestation.md",
+      "summary": "The policy:evidence_required structured refusal body: the standard endpoint error members, a bounded distinct requiredClaimTypes set under the claim-type grammar, and forward-compatible tolerance of unknown members.",
+      "caseCount": 13,
+      "sha256": "9b2dcae8877e6ca167f96c42446823222d1b60df95803dcd9380cfaf6ecda05b"
     },
     {
       "id": "first-contact-transcript",
@@ -120,13 +156,31 @@
       "sha256": "b212175dfd33d03052ac1e052f0aab00f8918f6672a143068438443a0fdb60f9"
     },
     {
+      "id": "handshake-transport-signature",
+      "vector": "vectors/handshake-transport-signature.json",
+      "profile": "containment",
+      "spec": "specs/ink-protocol.md",
+      "summary": "A handshake message under the §3.3 transport signature: the path is bound into the base, so a signature made for one handshake path fails at another, and the message's own §5 schema still applies. An unrecognized signature key inside the body is ignored, never treated as provenance.",
+      "caseCount": 9,
+      "sha256": "089d7a94735a9035a7416463384494cd62e8f7c2acd60b47df7731bea549ccec"
+    },
+    {
       "id": "inclusion-receipt",
       "vector": "vectors/inclusion-receipt.json",
       "profile": "audit",
       "spec": "specs/ink-inclusion-receipt.md",
       "summary": "Composite inclusion-receipt verification.",
-      "caseCount": 39,
-      "sha256": "e8f41905b2b482ac82cac2262f92f99b14045ffe8060c69a94de29e99b431e2f"
+      "caseCount": 41,
+      "sha256": "8be1cc2c8a162e98e18481d6e8c090c6de21888d7f8326268aa1e589cbb190a6"
+    },
+    {
+      "id": "intent-vocabulary",
+      "vector": "vectors/intent-vocabulary.json",
+      "profile": "base",
+      "spec": "specs/ink-protocol.md",
+      "summary": "The open §3.1.1 intent grammar (registered bare tokens, reverse-domain vendor tokens, the disjoint dot rule) and the assembled unsupported_intent/encryption_required ordering a receiver's own supported set decides.",
+      "caseCount": 29,
+      "sha256": "6b6a2c4941dcd52df4464d2109f708c1cc753b462ce4720491e7a62a0152aab0"
     },
     {
       "id": "jcs-number",
@@ -160,9 +214,9 @@
       "vector": "vectors/merkle-checkpoint.json",
       "profile": "witness",
       "spec": "specs/ink-merkle-checkpoint.md",
-      "summary": "C2SP tlog-checkpoint parsing and canonical formatting.",
-      "caseCount": 21,
-      "sha256": "b5c794415ded843ea9d135e176ebe30d8252dbf7b1ca55697d325e9cbb5e55ef"
+      "summary": "C2SP-shaped checkpoint body parsing, origin grammar, and canonical formatting.",
+      "caseCount": 29,
+      "sha256": "c1d9fa5f8f3b29d0f8d3257d333780f95fc0d718da471dbbd4f05533ace8d489"
     },
     {
       "id": "merkle-consistency",
@@ -197,8 +251,8 @@
       "profile": "encryption",
       "spec": "specs/ink-payload-encryption.md",
       "summary": "ECIES payload decryption: X25519 + HKDF-SHA256 + AES-256-GCM with the AAD-bound outer envelope.",
-      "caseCount": 22,
-      "sha256": "c2dff822a7e296748f6c801be935cc0783d162d5316b5d0d09c5b4d8b194fb43"
+      "caseCount": 25,
+      "sha256": "3d9efa0c442428e194eb5970706802bbeb36a4ee0330fcaeae96dc6fe65f5526"
     },
     {
       "id": "principal-normalization",
@@ -224,8 +278,8 @@
       "profile": "base",
       "spec": "specs/ink-timestamp-grammar.md",
       "summary": "Timestamp window and nonce replay rejection.",
-      "caseCount": 10,
-      "sha256": "931a393d978e202c76384a82aef3e1d76e3628ad0a4b109defa452745b78a17c"
+      "caseCount": 18,
+      "sha256": "0c9d5974d566fc273fb24e5b29de1a59db838889e324f8192f8bceaa36f3b324"
     },
     {
       "id": "signature-base",
@@ -233,8 +287,8 @@
       "profile": "base",
       "spec": "specs/ink-protocol.md",
       "summary": "Ed25519 verification over the canonical signature base.",
-      "caseCount": 15,
-      "sha256": "deffe5fc8962235932ef04ca8f6bba9ada59aefd0a1e1ddc7330a5b20e35a745"
+      "caseCount": 19,
+      "sha256": "5ba6e23f97c847988c2d80a3337915885f1cfdf68c2a5b53493c722b899cdcfd"
     },
     {
       "id": "signed-body-member-name",
@@ -260,8 +314,8 @@
       "profile": "base",
       "spec": "specs/ink-timestamp-grammar.md",
       "summary": "Strict INK timestamp grammar and epoch-millisecond parsing.",
-      "caseCount": 17,
-      "sha256": "164e52d9d7d71e12c07353f38192aa76ca77d2da2d2800fab1e0fb21ee1a9aec"
+      "caseCount": 25,
+      "sha256": "a124614b653347497e5c3a59219cfc46b953efc41794e76ed67683b40ceff7d7"
     }
   ]
 }
